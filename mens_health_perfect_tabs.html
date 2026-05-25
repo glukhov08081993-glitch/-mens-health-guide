@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нутрицевтическая поддержка: Мужское здоровье</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --accent-blue: #38bdf8;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .disclaimer-banner {
+            background-color: rgba(239, 68, 68, 0.15);
+            border-bottom: 1px solid var(--danger);
+            color: #fca5a5;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .instruction-text {
+            color: var(--accent-blue);
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* СКРЫТЫЕ РАДИО-КНОПКИ ДЛЯ СМЕНЫ ВКЛАДОК */
+        .tab-radio {
+            display: none;
+        }
+
+        /* Сетка кнопок-переключателей */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-label {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+
+        .tab-label:hover {
+            border-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        /* ПОДСВЕТКА АКТИВНОЙ КНОПКИ */
+        #r-zinc:checked ~ .nav-tabs label[for="r-zinc"],
+        #r-d3:checked ~ .nav-tabs label[for="r-d3"],
+        #r-mag:checked ~ .nav-tabs label[for="r-mag"],
+        #r-lions:checked ~ .nav-tabs label[for="r-lions"],
+        #r-creat:checked ~ .nav-tabs label[for="r-creat"] {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* КОНТЕНТ ВКЛАДОК (ПО УМОЛЧАНИЮ СКРЫТ) */
+        .tab-content {
+            display: none;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ОТОБРАЖЕНИЕ НУЖНОГО КОНТЕНТА ПРИ НАЖАТИИ */
+        #r-zinc:checked ~ #c-zinc,
+        #r-d3:checked ~ #c-d3,
+        #r-mag:checked ~ #c-mag,
+        #r-lions:checked ~ #c-lions,
+        #r-creat:checked ~ #c-creat {
+            display: block;
+        }
+
+        /* Оформление внутренностей */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+            padding-bottom: 15px;
+        }
+
+        .card-icon {
+            background-color: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card-title { font-size: 1.5rem; font-weight: 700; color: #fff; }
+        .meta-line { margin-bottom: 15px; font-size: 1.05rem; }
+        .meta-line strong { color: var(--accent-blue); }
+        .desc-text { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 25px; }
+
+        .study-block {
+            background-color: rgba(15, 23, 42, 0.6);
+            border-left: 4px solid var(--accent-blue);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .study-block h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .study-text { font-size: 0.95rem; color: #94a3b8; margin-bottom: 15px; font-style: italic; }
+
+        .pubmed-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            background-color: rgba(56, 189, 248, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .pubmed-link:hover { background-color: var(--accent-blue); color: var(--bg-primary); }
+
+        /* Тайминг */
+        .schedule-section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .schedule-section h3 { font-size: 1.5rem; margin-bottom: 25px; text-align: center; }
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .schedule-card { background-color: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; text-align: center; }
+        
+        .time-badge {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .schedule-card.evening .time-badge { background-color: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+        .schedule-card h4 { margin-bottom: 6px; font-size: 1rem; }
+        .schedule-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.4) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-top: 4px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="disclaimer-banner">
+        <i class="fa-solid fa-triangle-exclamation"></i> Не является медицинской рекомендацией. Проконсультируйтесь с врачом перед приемом добавок.
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>Нутрицевтическая поддержка организма</h1>
+            <p>Научно обоснованная база биодобавок для комплексного укрепления мужского здоровья</p>
+            <p class="instruction-text">🎯 Нажми на любую кнопку, описание появится прямо ниже:</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- СКРЫТЫЕ РАДИО-ПЕРЕКЛЮЧАТЕЛИ (Управляют вкладками без единой строчки JS) -->
+        <input type="radio" id="r-zinc" name="supplement-tabs" class="tab-radio" checked>
+        <input type="radio" id="r-d3" name="supplement-tabs" class="tab-radio">
+        <input type="radio" id="r-mag" name="supplement-tabs" class="tab-radio">
+        <input type="radio" id="r-lions" name="supplement-tabs" class="tab-radio">
+        <input type="radio" id="r-creat" name="supplement-tabs" class="tab-radio">
+
+        <!-- КНОПКИ (СВЯЗАНЫ С РАДИО-КНОПКАМИ ВШИТЫМ ТЕГОМ FOR) -->
+        <div class="nav-tabs">
+            <label for="r-zinc" class="tab-label"><i class="fa-solid fa-flask"></i> Цинк + Селен</label>
+            <label for="r-d3" class="tab-label"><i class="fa-solid fa-sun"></i> Витамин D3</label>
+            <label for="r-mag" class="tab-label"><i class="fa-solid fa-brain"></i> Магний L-Треонат</label>
+            <label for="r-lions" class="tab-label"><i class="fa-solid fa-tree"></i> Ежовик гребенчатый</label>
+            <label for="r-creat" class="tab-label"><i class="fa-solid fa-bolt"></i> Креатин моногидрат</label>
+        </div>
+
+        <!-- 1. КОНТЕНТ: ЦИНК -->
+        <div class="tab-content" id="c-zinc">
+            <div class="card-header">
+                <div class="card-icon"><i class="fa-solid fa-flask"></i></div>
+                <h2 class="card-title">1. Цинк и Селен: Гормональный фундамент</h2>
+            </div>
+            <div class="meta-line"><strong>Основная роль:</strong> Синтез тестостерона и щитовидная железа.</div>
+            <p class="desc-text">Цинк выступает ключевым кофактором выработки мужских половых гормонов, а селен обеспечивает конверсию гормонов щитовидной железы в активную форму. Связка направлена на поддержание репродуктивной функции и антиоксидантной защиты организма.</p>
+            <div class="study-block">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Клинический метаанализ (2023)</h4>
+                <div class="study-text">Совместный научный анализ подтвердил, что комбинированная терапия цинком и селеном значительно увеличивает общую подвижность сперматозоидов, снижает уровень воспалений и защищает ДНК клеток от разрушения.</div>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/36906236/" target="_blank" class="pubmed-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Источник на PubMed</a>
+            </div>
+        </div>
+
+        <!-- 2. КОНТЕНТ: D3 -->
+        <div class="tab-content" id="c-d3">
+            <div class="card-header">
+                <div class="card-icon"><i class="fa-solid fa-sun"></i></div>
+                <h2 class="card-title">2. Витамин D3: Витамин-гормон</h2>
+            </div>
+            <div class="meta-line"><strong>Основная роль:</strong> Иммунитет, регуляция андрогенов, плотность костей.</div>
+            <p class="desc-text">Регулирует более 200 генов. Поддержание целевого уровня в 40–60 нг/мл критически важно для гормональной системы. Принимается исключительно с жирной пищей (яйца, омега-3, авокадо) для полноценного усвоения.</p>
+            <div class="study-block">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Исследование на PubMed (2022)</h4>
+                <div class="study-text">Рандомизированное контролируемое испытание выявило, что полная ликвидация дефицита D3 у мужчин ведет к естественному росту показателей свободного и общего тестостерона, а также улучшает чувствительность к инсулину.</div>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/35653422/" target="_blank" class="pubmed-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Источник на PubMed</a>
+            </div>
+        </div>
+
+        <!-- 3. КОНТЕНТ: МАГНИЙ -->
+        <div class="tab-content" id="c-mag">
+            <div class="card-header">
+                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                <h2 class="card-title">3. Магний L-Треонат: Нейропротекция</h2>
+            </div>
+            <div class="meta-line"><strong>Основная роль:</strong> Память, фокус, борьба со стрессом, глубокий сон.</div>
+            <p class="desc-text">Единственная форма магния, проникающая сквозь гематоэнцефалический барьер прямо в мозг. Увеличивает плотность синапсов, улучшает когнитивную гибкость, защищает клетки от старения и успокаивает ЦНС.</p>
+            <div class="study-block">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Новые клинические данные (2022)</h4>
+                <div class="study-text">Испытания подтвердили, что Магний L-Треонат эффективно гасит гиперактивность нервной системы при перегрузках, существенно увеличивает фазу глубокого сна и тормозит возрастные изменения мозга.</div>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/36423443/" target="_blank" class="pubmed-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Источник на PubMed</a>
+            </div>
+        </div>
+
+        <!-- 4. КОНТЕНТ: ЕЖОВИК -->
+        <div class="tab-content" id="c-lions">
+            <div class="card-header">
+                <div class="card-icon"><i class="fa-solid fa-tree"></i></div>
+                <h2 class="card-title">4. Ежовик гребенчатый (Lion's Mane)</h2>
+            </div>
+            <div class="meta-line"><strong>Основная роль:</strong> Рост нервных клеток (NGF), память, спокойствие.</div>
+            <p class="desc-text">Натуральный ноотроп, запускающий синтез фактора роста нервов (NGF). Ускоряет построение новых нейронных путей, прокачивает скорость мышления и снижает тревогу. Эффект накопительный — курс от 4 недель.</p>
+            <div class="study-block">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Исследование на людях (2023)</h4>
+                <div class="study-text">Плацебо-контролируемое исследование доказало, что регулярный 28-дневный прием Ежовика значительно ускоряет обработку информации головным мозгом и снижает уровень субъективного ментального стресса.</div>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/37874054/" target="_blank" class="pubmed-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Источник на PubMed</a>
+            </div>
+        </div>
+
+        <!-- 5. КОНТЕНТ: КРЕАТИН -->
+        <div class="tab-content" id="c-creat">
+            <div class="card-header">
+                <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h2 class="card-title">5. Креатин моногидрат</h2>
+            </div>
+            <div class="meta-line"><strong>Основная роль:</strong> Энергия клеток, выносливость, защита мозга.</div>
+            <p class="desc-text">Самый изученный БАД на рынке. Обеспечивает мгновенный ресинтез молекул АТФ, питая мышцы и ткани мозга при нагрузках. Принимается по 5–10 г ежедневно на постоянной основе. Схемы с «загрузками» признаны устаревшими.</p>
+            <div class="study-block">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Ноотропный обзор (2023)</h4>
+                <div class="study-text">Новейшие исследования выявили мощный ноотропный эффект: креатин полностью компенсирует просадки в работе мозга и памяти, вызванные жестким недосыпом или пиковой интеллектуальной работой.</div>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/36783338/" target="_blank" class="pubmed-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Источник на PubMed</a>
+            </div>
+        </div>
+
+        <!-- СХЕМА ПРИЕМА -->
+        <section class="schedule-section">
+            <h3><i class="fa-solid fa-calendar-days" style="color: var(--accent-blue); margin-right: 8px;"></i> Оптимальный суточный тайминг</h3>
+            <div class="schedule-grid">
+                <div class="schedule-card">
+                    <span class="time-badge">Утро</span>
+                    <h4>Витамин D3 + Креатин</h4>
+                    <p>Вместе с жирным завтраком. Заряжает энергией на весь день.</p>
+                </div>
+                <div class="schedule-card">
+                    <span class="time-badge">Обед</span>
+                    <h4>Цинк + Селен</h4>
+                    <p>Строго после еды. Защищает слизистую желудка.</p>
+                </div>
+                <div class="schedule-card evening">
+                    <span class="time-badge">Вечер</span>
+                    <h4>Магний L-Треонат</h4>
+                    <p>За 1 час до сна. Глубоко восстанавливает сон.</p>
+                </div>
+                <div class="schedule-card">
+                    <span class="time-badge">В течение дня</span>
+                    <h4>Ежовик гребенчатый</h4>
+                    <p>Во время фаз активной работы или учебы.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="conclusion-box">
+            <h3><i class="fa-solid fa-heart-pulse"></i> Фундамент здоровья</h3>
+            <p>Данный комплекс создает мощную биологическую опору. Помните: ни один БАД не заменит 7–8 часов крепкого сна, сбалансированное питание и контроль уровня стресса.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>
